@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Buy Ticket</h2>
+
+<form method="post">
+    <label>Destination</label>
+    <input name="destination" placeholder="e.g Nyanga / Cape Town" class="form-control mb-2" required>
+
+    <label>Price</label>
+    <input name="price" type="number" placeholder="e.g 25" class="form-control mb-2" required>
+
+    <!-- Hidden GPS origin -->
+    <input type="hidden" id="origin" name="origin">
+
+    <button class="btn btn-primary w-100">Buy Ticket</button>
+</form>
+
+<p class="mt-2 text-muted">
+📍 Your location will be detected automatically
+</p>
+
+<script>
+navigator.geolocation.getCurrentPosition(function(pos){
+    document.getElementById("origin").value =
+        pos.coords.latitude + "," + pos.coords.longitude;
+});
+</script>
+
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+{% endblock %}

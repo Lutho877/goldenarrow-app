@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Track Bus</h2>
+
+<div id="map" style="height:400px;"></div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+var map = L.map('map').setView([-33.92, 18.42], 13);
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+function loadBuses(){
+    navigator.geolocation.getCurrentPosition(function(pos){
+
+        fetch(`/gtfs?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`)
+        .then(res => res.json())
+        .then(data => {
+            data.forEach(bus => {
+                L.marker([bus.lat, bus.lon]).addTo(map)
+                .bindPopup(
+                    `🚌 ${bus.id}<br>
+                     Route: ${bus.route}<br>
+                     ETA: ${bus.eta} min`
+                );
+            });
+        });
+
+    });
+}
+
+loadBuses();
+</script>
+
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+{% endblock %}

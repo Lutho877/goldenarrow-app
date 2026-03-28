@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Notifications</h2>
+
+{% for n in notes %}
+<div class="alert alert-info">
+    {{n.message}}
+</div>
+{% else %}
+<p>No notifications yet</p>
+{% endfor %}
+
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>My Tickets</h2>
+
+{% for t in tickets %}
+<div class="card p-2 mb-2">
+    <b>Destination:</b> {{t.destination}} <br>
+    <b>From:</b> {{t.origin}} <br>
+    <b>Price:</b> R{{t.price}} <br>
+
+    <a href="/qrcode/{{t.qr_filename}}" class="btn btn-sm btn-success mt-2">
+        View QR Code
+    </a>
+</div>
+{% else %}
+<p>No tickets yet</p>
+{% endfor %}
+
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Reload Balance</h2>
+
+<form method="post">
+    <input name="amount" type="number" placeholder="Enter amount" class="form-control mb-2" required>
+    <button class="btn btn-warning w-100">Add Money</button>
+</form>
+
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+{% endblock %}
